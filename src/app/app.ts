@@ -91,6 +91,22 @@ import { PlantService } from './core/plant.service';
     main { padding: 18px clamp(14px, 4vw, 36px) 8px; max-width: 1440px; margin: 0 auto; width: 100%; }
     footer { padding: 8px clamp(14px, 4vw, 36px) 30px; color: var(--muted); font-size: .88rem;
       max-width: 1440px; margin: 0 auto; }
+    @media (max-width: 640px) {
+      .topbar { gap: 10px; padding: 10px 14px; }
+      .brand { flex: 1 1 100%; min-width: 0; }
+      .brand strong { font-size: 1.05rem; }
+      .brand small { font-size: .72rem; }
+      .logo { font-size: 1.35rem; }
+      nav { order: 2; margin-left: 0; flex: 1 1 auto; }
+      nav a { padding: 6px 10px; font-size: .86rem; }
+      .actions { order: 3; flex: 1 1 100%; gap: 8px; }
+      .segmented { flex: 1 1 auto; }
+      .segmented button { flex: 1; padding: 7px 8px; }
+      .sim-banner { margin: 12px 14px 0; font-size: .84rem; }
+      .clock { float: none; display: block; margin-top: 4px; }
+      main { padding: 14px 14px 8px; }
+      footer { padding: 8px 14px 24px; }
+    }
     @media print { main { padding: 0; } }
   `,
 })

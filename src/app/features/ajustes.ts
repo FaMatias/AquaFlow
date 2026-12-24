@@ -78,7 +78,7 @@ interface Field<T> {
     </div>
   `,
   styles: `
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
     .field {
       display: flex; justify-content: space-between; align-items: center; gap: 14px;
       padding: 10px 0; border-bottom: 1px solid var(--border);

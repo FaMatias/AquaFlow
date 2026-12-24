@@ -66,7 +66,7 @@ type Filter = 'todos' | PlantEvent['type'];
     </article>
   `,
   styles: `
-    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 14px; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px; margin-bottom: 14px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
     .table-wrap { overflow-x: auto; }
   `,

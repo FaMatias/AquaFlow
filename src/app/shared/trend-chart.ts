@@ -12,8 +12,8 @@ import {
   selector: 'app-trend-chart',
   template: `<canvas #canvas [attr.aria-label]="label()" role="img"></canvas>`,
   styles: `
-    :host { display: block; }
-    canvas { display: block; width: 100%; height: 110px; }
+    :host { display: block; width: 100%; min-width: 0; max-width: 100%; overflow: hidden; }
+    canvas { display: block; width: 100%; max-width: 100%; height: 110px; }
   `,
 })
 export class TrendChart {

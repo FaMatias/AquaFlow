@@ -32,7 +32,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background: linear-gradient(180deg, var(--bg-2), var(--bg) 320px);
@@ -43,6 +43,8 @@ a { color: var(--accent); }
 button, input, select { font: inherit; }
 
 .card {
+  min-width: 0;
+  max-width: 100%;
   background: linear-gradient(180deg, var(--card-2), var(--card));
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -109,4 +111,11 @@ th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: u
   .print-only { display: block; }
   .card { box-shadow: none; border-color: #bbb; background: #fff; break-inside: avoid; }
   :root { --text: #111; --muted: #444; --border: #bbb; --card: #fff; --card-2: #fff; }
+}
+
+img, svg, canvas { max-width: 100%; }
+@media (max-width: 640px) {
+  .card { padding: 14px; border-radius: 14px; }
+  .kpi-value { font-size: 1.7rem; }
+  table { display: block; overflow-x: auto; }
 }

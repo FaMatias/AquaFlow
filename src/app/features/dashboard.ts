@@ -200,8 +200,8 @@ import { TrendChart } from '../shared/trend-chart';
   `,
   styles: `
     .grid { display: grid; gap: 16px; margin-bottom: 16px; }
-    .kpis { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .two { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+    .two { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
     .alarm-banner {
       display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
       background: var(--alarm); color: #fff; border-radius: 14px;
@@ -217,7 +217,7 @@ import { TrendChart } from '../shared/trend-chart';
     .stage-detail { fill: var(--muted); font-size: 12px; }
     .stage-icon { font-size: 22px; }
     .stage-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .tanks { display: flex; gap: 22px; align-items: flex-end; }
+    .tanks { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-end; min-width: 0; }
     .tank-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .tank {
       position: relative; width: 74px; height: 150px; overflow: hidden;
@@ -231,7 +231,7 @@ import { TrendChart } from '../shared/trend-chart';
     .tank-fill.low { background: linear-gradient(180deg, var(--warn), #b45309); }
     .tank-fill.high { background: linear-gradient(180deg, var(--alarm), #991b1b); }
     .tank-mark { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--alarm); }
-    .tank-chart { flex: 1; min-width: 180px; }
+    .tank-chart { flex: 1 1 180px; min-width: 0; max-width: 100%; }
     .control { display: block; margin: 14px 0; }
     .control span { display: flex; justify-content: space-between; margin-bottom: 6px; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
@@ -240,6 +240,15 @@ import { TrendChart } from '../shared/trend-chart';
     .events { margin-top: 12px; color: var(--muted); font-size: .88rem; }
     .events li { padding: 4px 0; }
     .events time { font-variant-numeric: tabular-nums; color: var(--text); }
+    @media (max-width: 640px) {
+      .grid { gap: 12px; margin-bottom: 12px; }
+      .kpis, .two { grid-template-columns: minmax(0, 1fr); }
+      .tanks { justify-content: center; }
+      .tank { width: 64px; height: 132px; }
+      .tank-chart { flex-basis: 100%; }
+      .stage-pills .pill { font-size: .72rem; padding: 3px 8px; }
+      .alarms li { align-items: flex-start; }
+    }
     @media print { .grid { display: block; } .card { margin-bottom: 12px; } }
   `,
 })

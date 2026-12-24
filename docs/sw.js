@@ -2,7 +2,7 @@
    Estrategia: la cáscara se precachea y el resto se guarda al vuelo
    (los chunks de Angular llevan hash, así que no quedan viejos). */
 const CACHE = 'aquaflow-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
